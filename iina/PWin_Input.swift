@@ -686,6 +686,7 @@ extension PlayerWindowController {
   override func mouseMoved(with event: NSEvent) {
     // Disable hover actions if first mouse is disabled & window not in focus:
     guard let window, (window.isKeyWindow || Preference.bool(for: .videoViewAcceptsFirstMouse)) else { return }
+    log.trace("MouseMoved")
 
     guard !isValidDragInProgress() else { return }
     mouseDidMoveInWindow()

@@ -265,6 +265,7 @@ struct Constants {
     static let V1_6 = 17
     static let V1_6_1 = 18
     static let V1_6_2 = 19
+    static let V1_6_3 = 20
   }
 
   struct Menu {

@@ -258,7 +258,7 @@
 		D14BC6BC2FAD31990059E900 /* libfribidi.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = D14BC5F92FAD31990059E900 /* libfribidi.0.dylib */; };
 		D14BC6BD2FAD31990059E900 /* libmpv.2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = D14BC6102FAD31990059E900 /* libmpv.2.dylib */; };
 		D14BC6BE2FAD31990059E900 /* liblz4.1.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = D14BC60B2FAD31990059E900 /* liblz4.1.dylib */; };
-		D14BC6BF2FAD31990059E900 /* libplacebo.360.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = D14BC61E2FAD31990059E900 /* libplacebo.360.dylib */; };
+		D14BC6BF2FAD31990059E900 /* libplacebo.387.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = D14BC61E2FAD31990059E900 /* libplacebo.387.dylib */; };
 		D14BC6C02FAD31990059E900 /* libuchardet.0.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = D14BC6332FAD31990059E900 /* libuchardet.0.dylib */; };
 		D14BC6C12FAD31990059E900 /* libzimg.2.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = D14BC64B2FAD31990059E900 /* libzimg.2.dylib */; };
 		D14BC6C22FAD31990059E900 /* libspeex.1.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = D14BC6292FAD31990059E900 /* libspeex.1.dylib */; };
@@ -290,7 +290,7 @@
 		D14BC6F42FAD31F10059E900 /* librubberband.3.dylib in Copy Dylibs */ = {isa = PBXBuildFile; fileRef = D14BC6212FAD31990059E900 /* librubberband.3.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		D14BC6F52FAD31F30059E900 /* librist.4.dylib in Copy Dylibs */ = {isa = PBXBuildFile; fileRef = D14BC6202FAD31990059E900 /* librist.4.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		D14BC6F62FAD31F40059E900 /* libpng16.16.dylib in Copy Dylibs */ = {isa = PBXBuildFile; fileRef = D14BC61F2FAD31990059E900 /* libpng16.16.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		D14BC6F72FAD31F50059E900 /* libplacebo.360.dylib in Copy Dylibs */ = {isa = PBXBuildFile; fileRef = D14BC61E2FAD31990059E900 /* libplacebo.360.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		D14BC6F72FAD31F50059E900 /* libplacebo.387.dylib in Copy Dylibs */ = {isa = PBXBuildFile; fileRef = D14BC61E2FAD31990059E900 /* libplacebo.387.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		D14BC6F82FAD31F70059E900 /* libpcre2-8.0.dylib in Copy Dylibs */ = {isa = PBXBuildFile; fileRef = D14BC61D2FAD31990059E900 /* libpcre2-8.0.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		D14BC6FC2FAD31FD0059E900 /* libopenjp2.7.dylib in Copy Dylibs */ = {isa = PBXBuildFile; fileRef = D14BC6192FAD31990059E900 /* libopenjp2.7.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		D14BC7002FAD32040059E900 /* libogg.0.dylib in Copy Dylibs */ = {isa = PBXBuildFile; fileRef = D14BC6152FAD31990059E900 /* libogg.0.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
@@ -656,7 +656,7 @@
 				D14BC7002FAD32040059E900 /* libogg.0.dylib in Copy Dylibs */,
 				D14BC6F62FAD31F40059E900 /* libpng16.16.dylib in Copy Dylibs */,
 				D14BC6F82FAD31F70059E900 /* libpcre2-8.0.dylib in Copy Dylibs */,
-				D14BC6F72FAD31F50059E900 /* libplacebo.360.dylib in Copy Dylibs */,
+				D14BC6F72FAD31F50059E900 /* libplacebo.387.dylib in Copy Dylibs */,
 				D14BC6F42FAD31F10059E900 /* librubberband.3.dylib in Copy Dylibs */,
 				D14BC6F52FAD31F30059E900 /* librist.4.dylib in Copy Dylibs */,
 				D14BC6ED2FAD31E60059E900 /* libsoxr.0.dylib in Copy Dylibs */,
@@ -1864,7 +1864,7 @@
 		D14BC6152FAD31990059E900 /* libogg.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libogg.0.dylib; path = deps/lib/libogg.0.dylib; sourceTree = "<absolute>"; };
 		D14BC6192FAD31990059E900 /* libopenjp2.7.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libopenjp2.7.dylib; path = deps/lib/libopenjp2.7.dylib; sourceTree = "<absolute>"; };
 		D14BC61D2FAD31990059E900 /* libpcre2-8.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libpcre2-8.0.dylib"; path = "deps/lib/libpcre2-8.0.dylib"; sourceTree = "<absolute>"; };
-		D14BC61E2FAD31990059E900 /* libplacebo.360.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libplacebo.360.dylib; path = deps/lib/libplacebo.360.dylib; sourceTree = "<absolute>"; };
+		D14BC61E2FAD31990059E900 /* libplacebo.387.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libplacebo.387.dylib; path = deps/lib/libplacebo.387.dylib; sourceTree = "<absolute>"; };
 		D14BC61F2FAD31990059E900 /* libpng16.16.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libpng16.16.dylib; path = deps/lib/libpng16.16.dylib; sourceTree = "<absolute>"; };
 		D14BC6202FAD31990059E900 /* librist.4.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = librist.4.dylib; path = deps/lib/librist.4.dylib; sourceTree = "<absolute>"; };
 		D14BC6212FAD31990059E900 /* librubberband.3.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = librubberband.3.dylib; path = deps/lib/librubberband.3.dylib; sourceTree = "<absolute>"; };
@@ -2455,7 +2455,7 @@
 				D14BC69A2FAD31990059E900 /* libogg.0.dylib in Frameworks */,
 				D14BC6722FAD31990059E900 /* libopenjp2.7.dylib in Frameworks */,
 				D14BC68B2FAD31990059E900 /* libpcre2-8.0.dylib in Frameworks */,
-				D14BC6BF2FAD31990059E900 /* libplacebo.360.dylib in Frameworks */,
+				D14BC6BF2FAD31990059E900 /* libplacebo.387.dylib in Frameworks */,
 				D14BC69E2FAD31990059E900 /* libpng16.16.dylib in Frameworks */,
 				D14BC6AD2FAD31990059E900 /* librist.4.dylib in Frameworks */,
 				D14BC69F2FAD31990059E900 /* librubberband.3.dylib in Frameworks */,
@@ -2707,7 +2707,7 @@
 				D14BC6152FAD31990059E900 /* libogg.0.dylib */,
 				D14BC6192FAD31990059E900 /* libopenjp2.7.dylib */,
 				D14BC61D2FAD31990059E900 /* libpcre2-8.0.dylib */,
-				D14BC61E2FAD31990059E900 /* libplacebo.360.dylib */,
+				D14BC61E2FAD31990059E900 /* libplacebo.387.dylib */,
 				D14BC61F2FAD31990059E900 /* libpng16.16.dylib */,
 				D14BC6202FAD31990059E900 /* librist.4.dylib */,
 				D14BC6212FAD31990059E900 /* librubberband.3.dylib */,
@@ -3603,7 +3603,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastSwiftUpdateCheck = 1430;
-				LastUpgradeCheck = 2700;
+				LastUpgradeCheck = 2720;
 				ORGANIZATIONNAME = lhc;
 				TargetAttributes = {
 					49542972216C34950058F680 = {

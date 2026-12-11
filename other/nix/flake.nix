@@ -145,6 +145,19 @@
             }
           );
 
+          # The upgraded mpv requires a newer version of libplacebo than provided by nixpkgs 25.05.
+          libplacebo = pkgs.libplacebo.overrideAttrs (finalAttrs: {
+            pname = "libplacebo";
+            version = "7.387.0";
+            src = pkgs.fetchFromGitLab {
+              domain = "code.videolan.org";
+              owner = "videolan";
+              repo = "libplacebo";
+              rev = "v${finalAttrs.version}";
+              hash = "sha256-PYi21y7uAZUsbn9nqn4ZP8QB9iQ9pRvnIKdOtG0WeIw=";
+            };
+          });
+
           openssl = pkgs.openssl.overrideAttrs (
             finalAttrs: previousAttrs: {
               version = "4.0.3";
@@ -193,6 +206,8 @@
 
               withBluray = true;
               inherit libbluray;
+
+              inherit libplacebo;
 
               withBs2b = true; # Bass to Binaural audio filter (uncommon)
 
@@ -293,6 +308,7 @@
               inherit ffmpeg;
               inherit libass;
               inherit libbluray;
+              inherit libplacebo;
 
               archiveSupport = true;
               bs2bSupport = false;
@@ -331,6 +347,13 @@
                       hash = "sha256-LAicqT7R832vIFULi+cyDi+XHKNK+03p8ncf5GHVEh4=";
                     };
                   */
+                  version = "0.42.0";
+                  src = pkgs.fetchFromGitHub {
+                    owner = "mpv-player";
+                    repo = "mpv";
+                    tag = "v${finalAttrs.version}";
+                    hash = "sha256-kOVHFAuwGpV+Zz04FnzvjPq2tmEpvSDkHWUXoinEeSQ=";
+                  };
                   # Disable the building of man pages to speed up the build.
                   mesonFlags = previousAttrs.mesonFlags ++ [
                     "-Dmanpage-build=disabled"
@@ -338,23 +361,25 @@
 
                   # Disabling building of man pages requires the package outputs be adjusted accordingly.
                   outputs = builtins.filter (x: x != "man") previousAttrs.outputs;
-                  patches =
-                    [ ]
-                    # If needed include the fix for IINA issue #5956, the mpv regression described in mpv
-                    # issue #17436 and fixed in mpv PR #17448. The fix is expected to be included in
-                    # mpv 0.42.0.
-                    ++
-                      pkgs.lib.optionals
-                        (
-                          pkgs.lib.versionAtLeast finalAttrs.version "v0.40.0"
-                          && pkgs.lib.versionOlder finalAttrs.version "v0.42.0"
-                        )
-                        [
-                          (pkgs.fetchpatch2 {
-                            url = "https://github.com/mpv-player/mpv/pull/17448.patch";
-                            hash = "sha256-kXnlu8SJ/GEnFljnXK4ri6CrgDBXvOTjnQo3jdPAbSA=";
-                          })
-                        ];
+                  patches = [ ];
+
+                    postPatch = pkgs.lib.concatStringsSep "\n" [
+    # Don't reference compile time dependencies or create a build outputs cycle
+    # between out and dev
+    ''
+      substituteInPlace meson.build \
+        --replace-fail "conf_data.set_quoted('CONFIGURATION', meson.build_options().strip().replace('\\\\', '\\\\\\\\'))" \
+                       "conf_data.set_quoted('CONFIGURATION', '<omitted>')"
+    ''
+    # A trick to patchShebang everything except mpv_identify.sh
+    ''
+      pushd TOOLS
+      mv mpv_identify.sh mpv_identify
+      patchShebangs *.py *.sh
+      mv mpv_identify mpv_identify.sh
+      popd
+    ''
+  ];
                 }
               ); # END mpv
 
@@ -432,7 +457,7 @@
                   pkgs.libb2 # BLAKE2 hashing library
                   pkgs.libidn2 # Converts between ASCII & UTF domain names. Used by gnutls
                   pkgs.libjpeg_turbo # Needed to provide libjpeg
-                  pkgs.libplacebo # Required by mpv
+                  libplacebo # Required by mpv
                   pkgs.libpng # PNG image format support
                   pkgs.libsamplerate # Sample Rate Converter for audio
                   pkgs.libtasn1 # ASN.1 library used by GnuTLS, p11-kit
